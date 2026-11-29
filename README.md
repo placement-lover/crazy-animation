@@ -173,6 +173,10 @@ A notification pile-up, a calm calendar card and a splitting photo strip. `Panel
 | `src/showcase` | One demo per block |
 | `previews` | GIFs, rebuilt with `npm run previews` |
 
+## Licence
+
+The code in this repository is released under the [MIT licence](LICENSE). Fonts are loaded from Google Fonts and keep their own open licences.
+
 ## Remotion licence
 
 This library runs on Remotion, which has its own [licence](https://www.remotion.dev/license). It is free for individuals and small teams; larger companies need a paid licence.

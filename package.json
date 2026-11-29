@@ -2,6 +2,7 @@
   "name": "crazy-animation",
   "version": "0.1.0",
   "private": true,
+  "license": "MIT",
   "description": "A motion design library for Remotion: animated text, fonts, transitions and backgrounds.",
   "scripts": {
     "studio": "remotion studio src/index.ts",
