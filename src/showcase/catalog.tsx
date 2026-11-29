@@ -41,12 +41,18 @@ import {
 	WordPop,
 	zoomPunch,
 } from '../library';
+import {boards, layoutDemos} from './pairings';
+import {editorialDemos, kineticDemos, promoDemos, studioDemos} from './reels';
+import {appDemos, composeDemos, whiteboardDemos} from './reels2';
 
 export type Entry = {
 	id: string;
-	category: 'Text' | 'Fonts' | 'Transitions' | 'Motion';
+	category: 'Text' | 'Fonts' | 'Transitions' | 'Motion' | 'Studio' | 'Promo' | 'Editorial' | 'Kinetic' | 'Whiteboard' | 'Blocks' | 'App';
 	duration: number;
 	component: React.FC;
+	/** Defaults to 1920x1080. */
+	width?: number;
+	height?: number;
 };
 
 const on = (node: React.ReactNode, background?: string): React.FC => {
@@ -168,9 +174,33 @@ const motion: Entry[] = (
 	] as const
 ).map(([id, component]) => ({id, category: 'Motion', duration: 90, component}));
 
+const reels: Entry[] = (
+	[
+		['Studio', studioDemos],
+		['Promo', promoDemos],
+		['Editorial', editorialDemos],
+		['Kinetic', kineticDemos],
+		['Whiteboard', whiteboardDemos],
+		['Blocks', composeDemos],
+		['App', appDemos],
+	] as const
+).flatMap(([category, demos]) => demos.map(([id, component]): Entry => ({id, category, duration: 90, component})));
+
 export const catalog: Entry[] = [
 	...text,
 	{id: 'FontParade', category: 'Fonts', duration: 90, component: FontParade},
+	...boards.map(
+		([id, component]): Entry => ({
+			id,
+			category: 'Fonts',
+			duration: 90,
+			component,
+			width: 1200,
+			height: id === 'SpecimenLuxury' ? 1400 : 1800,
+		}),
+	),
+	...layoutDemos.map(([id, component]): Entry => ({id, category: 'Fonts', duration: 90, component})),
 	...transitions,
 	...motion,
+	...reels,
 ];

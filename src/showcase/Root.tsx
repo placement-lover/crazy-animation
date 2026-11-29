@@ -26,10 +26,13 @@ const Label: React.FC<{text: string}> = ({text}) => {
 	);
 };
 
-/** Every block back to back, labelled. */
+const reel = catalog.filter((e) => !e.height);
+
+/** Every 16:9 demo back to back, labelled. */
 const Showreel: React.FC = () => (
 	<Series>
-		{catalog.map(({id, category, duration, component: Demo}) => (
+		{/* Portrait boards would be squashed into the 16:9 reel, so they are left out. */}
+		{reel.map(({id, category, duration, component: Demo}) => (
 			<Series.Sequence key={id} durationInFrames={duration}>
 				<AbsoluteFill>
 					<Demo />
@@ -45,15 +48,23 @@ export const Root: React.FC = () => (
 		<Composition
 			id="Showreel"
 			component={Showreel}
-			durationInFrames={catalog.reduce((sum, e) => sum + e.duration, 0)}
+			durationInFrames={reel.reduce((sum, e) => sum + e.duration, 0)}
 			{...size}
 		/>
-		{(['Text', 'Fonts', 'Transitions', 'Motion'] as const).map((category) => (
+		{(['Text', 'Fonts', 'Transitions', 'Motion', 'Studio', 'Promo', 'Editorial', 'Kinetic', 'Whiteboard', 'Blocks', 'App'] as const).map((category) => (
 			<Folder key={category} name={category}>
 				{catalog
 					.filter((e) => e.category === category)
 					.map((e) => (
-						<Composition key={e.id} id={e.id} component={e.component} durationInFrames={e.duration} {...size} />
+						<Composition
+							key={e.id}
+							id={e.id}
+							component={e.component}
+							durationInFrames={e.duration}
+							{...size}
+							width={e.width ?? size.width}
+							height={e.height ?? size.height}
+						/>
 					))}
 			</Folder>
 		))}

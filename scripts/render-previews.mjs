@@ -22,7 +22,8 @@ for (const composition of picked) {
 	if (stills) {
 		// Transitions run from frame 21 to 45, so catch them a third of the way in.
 		const frame = composition.durationInFrames === 75 ? 29 : 55;
-		await renderStill({serveUrl, composition, frame, scale: 0.25, output: path.join(dir, `${composition.id}.png`)});
+		const scale = composition.height > composition.width ? 0.75 : 0.5;
+		await renderStill({serveUrl, composition, frame, scale, output: path.join(dir, `${composition.id}.png`)});
 	} else {
 		await renderMedia({
 			serveUrl,
